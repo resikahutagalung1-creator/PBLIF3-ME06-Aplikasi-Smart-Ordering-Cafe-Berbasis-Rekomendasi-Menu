@@ -1423,7 +1423,7 @@ body {
     padding: 9px 15px;
     border: none;
     border-radius: 8px;
-    background: #198754;
+    background: #70452B;
     color: #FFFFFF;
     text-decoration: none;
     font-size: 13px;
@@ -1434,7 +1434,7 @@ body {
 }
 
 .btn-terima:hover {
-    background: #157347;
+    background:  #3B2418;
     transform: translateY(-1px);
 }
 
@@ -1462,7 +1462,6 @@ body {
     font-size: 14px;
 }
 
-/* PENCARIAN PESANAN MASUK */
 /* PENCARIAN PESANAN MASUK */
 .search-pesanan {
     display: flex;
@@ -1502,4 +1501,30 @@ body {
 .search-input-wrapper input:focus {
     border-color: #70452B;
     box-shadow: 0 0 0 2px rgba(112, 69, 43, 0.1);
+}
+
+/* =====================================================
+   TOMBOL BATALKAN PESANAN
+===================================================== */
+
+.btn-batalkan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #DC4545;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.btn-batalkan:hover {
+    background: #BD3030;
+    transform: translateY(-1px);
 }

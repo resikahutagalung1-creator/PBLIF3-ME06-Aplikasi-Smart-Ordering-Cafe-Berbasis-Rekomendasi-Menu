@@ -276,6 +276,7 @@
                             >
 
                                 @csrf
+                                @method('PUT')
 
                                 <label for="status-{{ $item->pesanan_id }}">
                                     Perbarui Tahapan Pesanan

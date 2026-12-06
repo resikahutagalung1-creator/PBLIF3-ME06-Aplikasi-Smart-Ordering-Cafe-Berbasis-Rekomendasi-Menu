@@ -330,20 +330,42 @@
 
                                    <td>
                                     <div class="aksi-pesanan">
-                                        <form
-                                        action="/kasir/pesanan/terima/{{ $order->pesanan_id }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Terima pesanan ini?')"
-                                        >@csrf
-                                        <button type="submit" class="btn-terima">
-                                            ✓ Terima
-                                        </button>
-                                    </form>
-                                    <a
+
+                                <!-- TOMBOL TERIMA -->
+                                <form
+                                    action="/kasir/pesanan/terima/{{ $order->pesanan_id }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Terima pesanan ini?')"
+                                >
+                                    @csrf
+
+                                    <button type="submit" class="btn-terima">
+                                        ✓ Terima
+                                    </button>
+                                </form>
+
+                                <!-- TOMBOL BATALKAN -->
+                                <form
+                                    action="{{ route('kasir.batalkan', $order->pesanan_id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn-batalkan">
+                                        ✕ Batalkan
+                                    </button>
+                                </form>
+
+                                <!-- TOMBOL DETAIL -->
+                                <a
                                     href="/kasir/detail/{{ $order->pesanan_id }}"
                                     class="btn-detail"
-                                    >👁 Detail
+                                >
+                                    👁 Detail
                                 </a>
+
                             </div>
                         </td>
 

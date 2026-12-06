@@ -148,15 +148,17 @@ class KasirController extends Controller
 }
 
 
-   public function batalkanPesanan($id)
+  public function batalkanPesanan($id)
 {
     $pesanan = Pesanan::findOrFail($id);
 
     $pesanan->status = 'Dibatalkan';
     $pesanan->save();
 
-    return redirect('/kasir/pesanan-masuk');
+    return redirect('/kasir/pesanan-masuk')
+        ->with('success', 'Pesanan berhasil dibatalkan.');
 }
+
     public function proses()
 {
     $pesanan = Pesanan::with(['pelanggan', 'detailPesanan.menu'])

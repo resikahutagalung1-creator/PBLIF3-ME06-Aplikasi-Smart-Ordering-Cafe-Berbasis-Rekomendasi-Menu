@@ -234,7 +234,8 @@ Route::middleware('kasir')->group(function () {
 
     Route::post('/kasir/pesanan/selesai/{id}', [KasirController::class, 'selesaiPesanan']);
 
-    Route::post('/kasir/pesanan/batalkan/{id}', [KasirController::class, 'batalkanPesanan']);
+    Route::delete('/kasir/pesanan/batalkan/{id}', [KasirController::class, 'batalkanPesanan'])
+    ->name('kasir.batalkan');
 
     Route::get('/kasir/proses', [KasirController::class, 'proses']);
 
