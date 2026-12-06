@@ -44,7 +44,6 @@
 
         </a>
 
-
         {{-- INFORMASI PELANGGAN --}}
         <div class="customer-area">
 
@@ -56,13 +55,11 @@
                 </strong>
             </div>
 
-
             <div class="table-info">
                 Meja {{ session('nomor_meja', '-') }}
             </div>
 
-
-            {{-- IKON KERANJANG --}}
+            {{-- KERANJANG --}}
             <button
                 type="button"
                 class="header-cart"
@@ -81,9 +78,7 @@
 
                     <circle cx="9" cy="20" r="1"/>
                     <circle cx="18" cy="20" r="1"/>
-
                     <path d="M2 3h2l2.5 12.5a2 2 0 0 0 2 1.5h9.8a2 2 0 0 0 2-1.6L22 8H5"/>
-
                     <path d="M8 11h11"/>
                     <path d="M10 8v7"/>
                     <path d="M15 8v7"/>
@@ -132,7 +127,6 @@
     <main class="detail-container">
 
         <section class="detail-card">
-
 
             {{-- FOTO MENU --}}
             <div class="detail-photo">
@@ -196,26 +190,18 @@
             {{-- INFORMASI MENU --}}
             <div class="detail-content">
 
-
-                {{-- KATEGORI --}}
                 <span class="detail-category">
                     {{ $menu->kategori->nama_kategori ?? 'Menu' }}
                 </span>
 
-
-                {{-- NAMA MENU --}}
                 <h2>
                     {{ $menu->nama_menu }}
                 </h2>
 
-
-                {{-- HARGA --}}
                 <div class="detail-price">
                     Rp {{ number_format($menu->harga, 0, ',', '.') }}
                 </div>
 
-
-                {{-- DESKRIPSI --}}
                 <p class="detail-description">
 
                     @if($menu->deskripsi)
@@ -232,32 +218,199 @@
                 </p>
 
 
-                {{-- PILIHAN RASA --}}
-                <div class="option-section">
+                {{-- VARIASI MINUMAN --}}
+                @if(in_array((int) $menu->kategori_id, [1, 2]))
 
-                    <h4>Rasa</h4>
+                    {{-- RASA --}}
+                    <div class="option-section">
 
-                    <div class="taste-options">
+                        <h4>Rasa</h4>
 
-                        <button
-                            type="button"
-                            class="taste-option active">
+                        <div class="taste-options">
 
-                            Manis
+                            <button
+                                type="button"
+                                class="taste-option active"
+                                data-group="rasa"
+                                data-value="Manis">
 
-                        </button>
+                                Manis
 
-                        <button
-                            type="button"
-                            class="taste-option">
+                            </button>
 
-                            Lembut
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="rasa"
+                                data-value="Lembut">
 
-                        </button>
+                                Lembut
+
+                            </button>
+
+                        </div>
 
                     </div>
 
-                </div>
+
+                    {{-- UKURAN CUP --}}
+                    <div class="option-section">
+
+                        <h4>Ukuran Cup</h4>
+
+                        <div class="taste-options">
+
+                            <button
+                                type="button"
+                                class="taste-option active"
+                                data-group="ukuran"
+                                data-value="Regular">
+
+                                Regular
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="ukuran"
+                                data-value="Large">
+
+                                Large
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- TINGKAT GULA --}}
+                    <div class="option-section">
+
+                        <h4>Tingkat Gula</h4>
+
+                        <div class="taste-options">
+
+                            <button
+                                type="button"
+                                class="taste-option active"
+                                data-group="gula"
+                                data-value="Normal">
+
+                                Normal
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="gula"
+                                data-value="Less Sugar">
+
+                                Less Sugar
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="gula"
+                                data-value="No Sugar">
+
+                                No Sugar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- JUMLAH ES --}}
+                    <div class="option-section">
+
+                        <h4>Jumlah Es</h4>
+
+                        <div class="taste-options">
+
+                            <button
+                                type="button"
+                                class="taste-option active"
+                                data-group="es"
+                                data-value="Normal Ice">
+
+                                Normal Ice
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="es"
+                                data-value="Less Ice">
+
+                                Less Ice
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="es"
+                                data-value="No Ice">
+
+                                No Ice
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- JENIS SUSU --}}
+                    <div class="option-section">
+
+                        <h4>Jenis Susu</h4>
+
+                        <div class="taste-options">
+
+                            <button
+                                type="button"
+                                class="taste-option active"
+                                data-group="susu"
+                                data-value="Susu Default">
+
+                                Susu Default
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="susu"
+                                data-value="Full Cream">
+
+                                Full Cream
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="taste-option"
+                                data-group="susu"
+                                data-value="Oat Milk">
+
+                                Oat Milk
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                @endif
 
 
                 {{-- JUMLAH PESANAN --}}

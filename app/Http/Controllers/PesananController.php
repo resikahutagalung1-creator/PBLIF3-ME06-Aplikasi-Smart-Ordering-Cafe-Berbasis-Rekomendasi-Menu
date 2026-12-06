@@ -17,88 +17,113 @@ class PesananController extends Controller
     /**
      * TAMBAH MENU KE KERANJANG
      */
-    public function tambahKeranjang(Request $request)
-    {
-        $request->validate([
-            'menu_id' => 'required|integer',
-        ]);
+    
+public function tambahKeranjang(Request $request)
+{
+    $request->validate([
+        'menu_id' => 'required|integer',
+        'jumlah' => 'nullable|integer|min:1',
+        'variasi' => 'nullable|array',
+        'variasi.*' => 'nullable|string|max:100',
+        'catatan' => 'nullable|string|max:500',
+    ]);
 
-        $menu = Menu::where('menu_id', $request->menu_id)->first();
+    $menu = Menu::where('menu_id', $request->menu_id)->first();
 
-        if (!$menu) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Menu tidak ditemukan.'
-            ], 404);
-        }
-
-        if ($menu->status !== 'tersedia') {
-            return response()->json([
-                'success' => false,
-                'message' => 'Menu sedang tidak tersedia.'
-            ], 422);
-        }
-
-        if ($menu->stok <= 0) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Stok menu sudah habis.'
-            ], 422);
-        }
-
-        $keranjang = session('keranjang', []);
-        $jumlahSekarang = 0;
-
-        foreach ($keranjang as $item) {
-            if ((int) $item['menu_id'] === (int) $menu->menu_id) {
-                $jumlahSekarang = (int) $item['jumlah'];
-                break;
-            }
-        }
-
-        if ($jumlahSekarang >= $menu->stok) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Jumlah pesanan melebihi stok yang tersedia.'
-            ], 422);
-        }
-
-        $ditemukan = false;
-
-        foreach ($keranjang as &$item) {
-            if ((int) $item['menu_id'] === (int) $menu->menu_id) {
-                $item['jumlah']++;
-                $ditemukan = true;
-                break;
-            }
-        }
-
-        unset($item);
-
-        if (!$ditemukan) {
-            $keranjang[] = [
-                'menu_id' => $menu->menu_id,
-                'nama' => $menu->nama_menu,
-                'harga' => (float) $menu->harga,
-                'gambar' => $menu->gambar,
-                'jumlah' => 1,
-            ];
-        }
-
-        session(['keranjang' => $keranjang]);
-
-        $jumlahKeranjang = 0;
-
-        foreach ($keranjang as $item) {
-            $jumlahKeranjang += $item['jumlah'];
-        }
-
+    if (!$menu) {
         return response()->json([
-            'success' => true,
-            'message' => 'Menu berhasil ditambahkan ke keranjang.',
-            'jumlah' => $jumlahKeranjang,
-        ]);
+            'success' => false,
+            'message' => 'Menu tidak ditemukan.'
+        ], 404);
     }
+
+    if ($menu->status !== 'tersedia') {
+        return response()->json([
+            'success' => false,
+            'message' => 'Menu sedang tidak tersedia.'
+        ], 422);
+    }
+
+    $jumlah = (int) ($request->jumlah ?? 1);
+
+    $variasi = array_filter(
+        $request->input('variasi', []),
+        fn ($value) => $value !== null && $value !== ''
+    );
+
+    ksort($variasi);
+
+    $catatan = trim($request->input('catatan', ''));
+
+    $keranjang = session('keranjang', []);
+
+    // Hitung seluruh jumlah menu yang sama,
+    // meskipun variasinya berbeda.
+    $jumlahSekarang = 0;
+
+    foreach ($keranjang as $item) {
+        if ((int) $item['menu_id'] === (int) $menu->menu_id) {
+            $jumlahSekarang += (int) $item['jumlah'];
+        }
+    }
+
+    if (($jumlahSekarang + $jumlah) > $menu->stok) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Jumlah pesanan melebihi stok yang tersedia.'
+        ], 422);
+    }
+
+    // Cari item dengan menu, variasi, dan catatan yang sama.
+    $ditemukan = false;
+
+    foreach ($keranjang as &$item) {
+        $variasiLama = $item['variasi'] ?? [];
+        ksort($variasiLama);
+
+        $catatanLama = $item['catatan'] ?? '';
+
+        if (
+            (int) $item['menu_id'] === (int) $menu->menu_id &&
+            $variasiLama == $variasi &&
+            $catatanLama === $catatan
+        ) {
+            $item['jumlah'] += $jumlah;
+            $ditemukan = true;
+            break;
+        }
+    }
+
+    unset($item);
+
+    // Jika variasinya berbeda, buat item baru.
+    if (!$ditemukan) {
+        $keranjang[] = [
+            'menu_id' => $menu->menu_id,
+            'nama' => $menu->nama_menu,
+            'harga' => (float) $menu->harga,
+            'gambar' => $menu->gambar,
+            'jumlah' => $jumlah,
+            'variasi' => $variasi,
+            'catatan' => $catatan,
+        ];
+    }
+
+    session(['keranjang' => $keranjang]);
+
+    $jumlahKeranjang = 0;
+
+    foreach ($keranjang as $item) {
+        $jumlahKeranjang += (int) $item['jumlah'];
+    }
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Menu berhasil ditambahkan ke keranjang.',
+        'jumlah' => $jumlahKeranjang,
+    ]);
+}
+
 
 
     /**
@@ -267,11 +292,13 @@ class PesananController extends Controller
                     $subtotal += $subtotalItem;
 
                     $daftarMenu[] = [
-                        'menu' => $menu,
-                        'jumlah' => $jumlah,
-                        'harga' => $harga,
-                        'subtotal' => $subtotalItem,
-                    ];
+    'menu' => $menu,
+    'jumlah' => $jumlah,
+    'harga' => $harga,
+    'subtotal' => $subtotalItem,
+    'variasi' => $item['variasi'] ?? [],
+    'catatan' => $item['catatan'] ?? '',
+];
                 }
 
                 // Hitung subtotal, pajak, dan total
@@ -316,14 +343,26 @@ class PesananController extends Controller
                 // Simpan detail dan kurangi stok
                 foreach ($daftarMenu as $item) {
 
-                    DetailPesanan::create([
-                        'pesanan_id' => $pesanan->pesanan_id,
-                        'menu_id' => $item['menu']->menu_id,
-                        'jumlah' => $item['jumlah'],
-                        'harga' => $item['harga'],
-                        'subtotal' => $item['subtotal'],
-                        'catatan' => null,
-                    ]);
+                    $variasi = $item['variasi'] ?? [];
+
+$detailCatatan = [];
+
+foreach ($variasi as $nama => $pilihan) {
+    $detailCatatan[] = $nama . ': ' . $pilihan;
+}
+
+if (!empty($item['catatan'])) {
+    $detailCatatan[] = 'Catatan: ' . $item['catatan'];
+}
+
+DetailPesanan::create([
+    'pesanan_id' => $pesanan->pesanan_id,
+    'menu_id' => $item['menu']->menu_id,
+    'jumlah' => $item['jumlah'],
+    'harga' => $item['harga'],
+    'subtotal' => $item['subtotal'],
+    'catatan' => implode("\n", $detailCatatan),
+]);
 
                     $menu = $item['menu'];
 

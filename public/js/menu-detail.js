@@ -1,66 +1,56 @@
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // =====================================================
     // JUMLAH MENU
     // =====================================================
 
-    const minusButton =
-        document.getElementById('minusButton');
-
-    const plusButton =
-        document.getElementById('plusButton');
-
-    const quantityElement =
-        document.getElementById('quantity');
+    const minusButton = document.getElementById('minusButton');
+    const plusButton = document.getElementById('plusButton');
+    const quantityElement = document.getElementById('quantity');
 
     let quantity = 1;
 
-
-    // KURANG
     if (minusButton) {
-
         minusButton.addEventListener('click', function () {
 
             if (quantity > 1) {
-
                 quantity--;
-
-                quantityElement.textContent =
-                    quantity;
+                quantityElement.textContent = quantity;
             }
 
         });
-
     }
 
-
-    // TAMBAH
     if (plusButton) {
-
         plusButton.addEventListener('click', function () {
 
             quantity++;
+            quantityElement.textContent = quantity;
 
-            quantityElement.textContent =
-                quantity;
         });
-
     }
 
 
-
     // =====================================================
-    // PILIHAN RASA
+    // PILIHAN VARIASI
     // =====================================================
 
-    const tasteOptions =
-        document.querySelectorAll('.taste-option');
+    const tasteOptions = document.querySelectorAll('.taste-option');
 
     tasteOptions.forEach(function (option) {
 
         option.addEventListener('click', function () {
 
-            tasteOptions.forEach(function (item) {
+            const group = this.dataset.group;
+
+            if (!group) {
+                return;
+            }
+
+            document.querySelectorAll(
+                `.taste-option[data-group="${group}"]`
+            ).forEach(function (item) {
 
                 item.classList.remove('active');
 
@@ -73,207 +63,180 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-
     // =====================================================
     // TAMBAH KE KERANJANG
     // =====================================================
 
-    const orderButton =
-        document.getElementById('detailOrderButton');
+    const orderButton = document.getElementById('detailOrderButton');
 
-    const cartCount =
-        document.getElementById('cartCount');
+    const cartCount = document.getElementById('cartCount');
 
-    const csrfToken =
-        document
-            .querySelector('meta[name="csrf-token"]')
-            ?.getAttribute('content');
+    const csrfToken = document
+        .querySelector('meta[name="csrf-token"]')
+        ?.getAttribute('content');
 
 
     if (orderButton) {
 
-        orderButton.addEventListener(
-            'click',
-            async function () {
+        orderButton.addEventListener('click', async function () {
 
-                const menuId =
-                    this.dataset.menuId;
+            const menuId = this.dataset.menuId;
 
-                if (!menuId) {
+            if (!menuId) {
+                alert('Menu tidak ditemukan.');
+                return;
+            }
 
-                    alert(
-                        'Menu tidak ditemukan.'
-                    );
+            if (!csrfToken) {
+                alert('Token keamanan tidak ditemukan.');
+                return;
+            }
 
-                    return;
-                }
+            // Ambil semua variasi yang dipilih
+            const variasi = {};
 
+            document.querySelectorAll('.taste-option.active')
+                .forEach(function (option) {
 
-                if (!csrfToken) {
+                    const group = option.dataset.group;
 
-                    alert(
-                        'Token keamanan tidak ditemukan.'
-                    );
+                    const value = option.dataset.value;
 
-                    return;
-                }
-
-
-                const originalContent =
-                    this.innerHTML;
-
-
-                this.disabled = true;
-
-
-                try {
-
-                    /*
-                     * Tambahkan menu sebanyak quantity
-                     */
-                    for (
-                        let i = 0;
-                        i < quantity;
-                        i++
-                    ) {
-
-                        const response =
-                            await fetch(
-                                '/keranjang/tambah',
-                                {
-                                    method: 'POST',
-
-                                    headers: {
-                                        'Content-Type':
-                                            'application/json',
-
-                                        'Accept':
-                                            'application/json',
-
-                                        'X-CSRF-TOKEN':
-                                            csrfToken
-                                    },
-
-                                    body: JSON.stringify({
-                                        menu_id: menuId
-                                    })
-                                }
-                            );
-
-
-                        const data =
-                            await response.json();
-
-
-                        if (
-                            !response.ok ||
-                            !data.success
-                        ) {
-
-                            throw new Error(
-                                data.message ||
-                                'Menu gagal ditambahkan ke keranjang.'
-                            );
-                        }
-
-
-                        if (cartCount) {
-
-                            cartCount.textContent =
-                                data.jumlah;
-
-                        }
-
+                    if (group && value) {
+                        variasi[group] = value;
                     }
 
-
-                    // TAMPILAN BERHASIL
-
-                    this.innerHTML = `
-                        <span>✓</span>
-                        <span>
-                            Berhasil Ditambahkan
-                        </span>
-                    `;
-
-                    this.classList.add('added');
+                });
 
 
-                    setTimeout(() => {
+            // Ambil catatan pelanggan
+            const catatanElement = document.getElementById('catatan');
 
-                        this.innerHTML =
-                            originalContent;
-
-                        this.classList.remove(
-                            'added'
-                        );
-
-                        this.disabled = false;
-
-                    }, 1000);
+            const catatan = catatanElement
+                ? catatanElement.value.trim()
+                : '';
 
 
-                } catch (error) {
+            const originalContent = this.innerHTML;
 
-                    console.error(
-                        'Error keranjang:',
-                        error
-                    );
+            this.disabled = true;
 
 
-                    alert(
-                        error.message ||
+            try {
+
+                const response = await fetch('/keranjang/tambah', {
+
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+
+                    body: JSON.stringify({
+
+                        menu_id: menuId,
+
+                        jumlah: quantity,
+
+                        variasi: variasi,
+
+                        catatan: catatan
+
+                    })
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message ||
                         'Menu gagal ditambahkan ke keranjang.'
                     );
 
+                }
 
-                    this.disabled = false;
+
+                // Perbarui jumlah keranjang
+                if (cartCount) {
+
+                    cartCount.textContent = data.jumlah;
 
                 }
 
+
+                // Tampilan berhasil
+                this.innerHTML = `
+                    <span>✓</span>
+                    <span>Berhasil Ditambahkan</span>
+                `;
+
+                this.classList.add('added');
+
+
+                setTimeout(() => {
+
+                    this.innerHTML = originalContent;
+
+                    this.classList.remove('added');
+
+                    this.disabled = false;
+
+                }, 1000);
+
+
+            } catch (error) {
+
+                console.error('Error keranjang:', error);
+
+                alert(
+                    error.message ||
+                    'Menu gagal ditambahkan ke keranjang.'
+                );
+
+                this.disabled = false;
+
             }
-        );
+
+        });
 
     }
 
 
-
     // =====================================================
-    // KERANJANG
+    // TOMBOL KERANJANG
     // =====================================================
 
-    const cartButton =
-        document.getElementById('cartButton');
+    const cartButton = document.getElementById('cartButton');
 
 
     if (cartButton) {
 
-        cartButton.addEventListener(
-            'click',
-            function () {
+        cartButton.addEventListener('click', function () {
 
-                const jumlah =
-                    parseInt(
-                        cartCount?.textContent || '0',
-                        10
-                    );
+            const jumlah = parseInt(
+                cartCount?.textContent || '0',
+                10
+            );
 
 
-                if (jumlah <= 0) {
+            if (jumlah <= 0) {
 
-                    alert(
-                        'Keranjang masih kosong.'
-                    );
+                alert('Keranjang masih kosong.');
 
-                    return;
-                }
-
-
-                window.location.href =
-                    '/ringkasan-pesanan';
+                return;
 
             }
-        );
+
+
+            window.location.href = '/ringkasan-pesanan';
+
+        });
 
     }
 

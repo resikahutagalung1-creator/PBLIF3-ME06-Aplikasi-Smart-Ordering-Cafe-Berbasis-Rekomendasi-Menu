@@ -94,7 +94,8 @@ class MenuController extends Controller
         );
     }
 
-    // Menampilkan daftar menu khusus Admin
+    
+// Menampilkan daftar menu khusus Admin
 public function adminIndex()
 {
     $menus = Menu::with('kategori')
@@ -102,7 +103,7 @@ public function adminIndex()
         ->orderBy('menu_id', 'desc')
         ->get();
 
-    return view('admin.menu', compact('menus'));
+    return view('admin.menu.index', compact('menus'));
 }
     
     // Menampilkan daftar menu nonaktif

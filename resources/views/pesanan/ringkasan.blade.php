@@ -51,6 +51,52 @@
                 width: 40px;
                 height: 40px;
             }
+            
+/* VARIASI MENU - TAMPILAN RINGKAS */
+.order-item .item-info .item-variations {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 7px 0 !important;
+    max-width: 100% !important;
+}
+
+.order-item .item-info .item-variations .variation-line {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    padding: 4px 7px !important;
+    margin: 0 !important;
+    border-radius: 5px !important;
+    background: #f7f1eb !important;
+    color: #76583f !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+.order-item .item-info .item-variations .variation-label {
+    display: inline !important;
+    margin-right: 3px !important;
+    color: #513a2b !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+.order-item .item-info .item-note {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-top: 5px !important;
+    padding: 5px 8px !important;
+    border-radius: 5px !important;
+    background: #faf6f2 !important;
+    color: #806b5b !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+}
 
         }
 
@@ -343,6 +389,56 @@
                                     <span class="item-price">
                                         Rp {{ number_format($item['harga'], 0, ',', '.') }}
                                     </span>
+                                    {{-- VARIASI MENU --}}
+@if(!empty($item['variasi']) && is_array($item['variasi']))
+
+    @php
+        $urutanVariasi = [
+            'rasa' => 'Rasa',
+            'ukuran cup' => 'Ukuran Cup',
+            'gula' => 'Tingkat Gula',
+            'tingkat gula' => 'Tingkat Gula',
+            'es' => 'Jumlah Es',
+            'jumlah es' => 'Jumlah Es',
+            'susu' => 'Jenis Susu',
+            'jenis susu' => 'Jenis Susu',
+        ];
+    @endphp
+
+    <div class="item-variations">
+
+        @foreach($item['variasi'] as $namaVariasi => $pilihanVariasi)
+
+            @php
+                $key = strtolower(str_replace('_', ' ', $namaVariasi));
+
+                $namaTampilan = $urutanVariasi[$key]
+                    ?? ucwords($key);
+            @endphp
+
+            <div class="variation-line">
+                <span class="variation-label">
+                    {{ $namaTampilan }}:
+                </span>
+
+                {{ $pilihanVariasi }}
+            </div>
+
+        @endforeach
+
+    </div>
+
+@endif
+
+
+{{-- CATATAN PELANGGAN --}}
+@if(!empty($item['catatan']))
+
+    <div class="item-note">
+        Catatan: {{ $item['catatan'] }}
+    </div>
+
+@endif
 
 
 
