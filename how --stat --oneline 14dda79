@@ -1,0 +1,15 @@
+ app/Http/Controllers/AdminController.php      | 161 [32m++++++++++++++[m
+ app/Models/User.php                           |  27 [32m+[m[31m--[m
+ public/css/admin.css                          |  64 [32m++[m[31m----[m
+ resources/views/admin/dashboard.blade.php     |   8 [32m+[m[31m-[m
+ resources/views/admin/meja.blade.php          | 106 [32m++++++++[m[31m-[m
+ resources/views/admin/menu-edit.blade.php     | 268 [32m+++++++++++[m[31m-----------[m
+ resources/views/admin/menu-nonaktif.blade.php | 271 [32m+++++++++++++++[m[31m--------[m
+ resources/views/admin/menu-tambah.blade.php   | 213 [32m+++++++++[m[31m---------[m
+ resources/views/admin/menu.blade.php          | 305 [32m++++++++++++++++++[m[31m--------[m
+ resources/views/kasir/pesanan-masuk.blade.php |  37 [32m++[m[31m--[m
+ resources/views/kasir/proses.blade.php        | 206 [32m+++++++++++++++[m[31m--[m
+ resources/views/kasir/riwayat.blade.php       |  35 [32m+[m[31m--[m
+ resources/views/kasir/transaksi.blade.php     | 107 [32m+++[m[31m------[m
+ routes/web.php                                |  22 [32m+[m[31m-[m
+ 14 files changed, 1202 insertions(+), 628 deletions(-)

@@ -116,23 +116,23 @@
             </div>
 
             <!-- TAB MENU -->
-<div style="padding:20px 20px 0;">
+            <div style="padding:20px 20px 0;">
 
-    <div style="display:flex;gap:10px;border-bottom:1px solid #ddd;padding-bottom:12px;">
+                <div style="display:flex;gap:10px;border-bottom:1px solid #ddd;padding-bottom:12px;">
 
-        <a href="{{ route('admin.menu') }}"
-           style="background:#f3f3f3;color:#555;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;">
-            Menu Aktif
-        </a>
+                    <a href="{{ route('admin.menu') }}"
+                       style="background:#f3f3f3;color:#555;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;">
+                        Menu Aktif
+                    </a>
 
-        <a href="{{ route('admin.menu.nonaktif.list') }}"
-           style="background:#70452B;color:white;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;">
-            Menu Nonaktif
-        </a>
+                    <a href="{{ route('admin.menu.nonaktif.list') }}"
+                       style="background:#70452B;color:white;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;">
+                        Menu Nonaktif
+                    </a>
 
-    </div>
+                </div>
 
-</div>
+            </div>
 
             <!-- DAFTAR MENU NONAKTIF -->
             <div style="padding:20px;">
