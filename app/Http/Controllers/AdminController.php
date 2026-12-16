@@ -35,10 +35,18 @@ class AdminController extends Controller
         return redirect('/admin/dashboard');
     }
 
-    public function dashboard()
-    {
-        return view('admin.dashboard');
-    }
+   public function dashboard()
+{
+    $totalMenu = Menu::count();
+    $totalPengguna = User::count();
+    $totalMeja = Meja::count();
+
+    return view('admin.dashboard', compact(
+        'totalMenu',
+        'totalPengguna',
+        'totalMeja'
+    ));
+}
 
     // Menampilkan halaman kelola menu
 public function kelolaMenu()

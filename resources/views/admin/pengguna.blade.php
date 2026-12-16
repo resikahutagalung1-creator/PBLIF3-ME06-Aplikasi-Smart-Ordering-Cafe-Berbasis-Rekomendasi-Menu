@@ -6,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Data Pengguna - Smart Cafe</title>
+
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -17,7 +19,10 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">☕</div>
+            <div class="logo-icon">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
+
             <div class="logo-text">
                 <div class="logo-title">SMART CAFE</div>
                 <div class="logo-subtitle">Smart Ordering Cafe</div>
@@ -28,28 +33,36 @@
 
             <li>
                 <a href="{{ route('admin.dashboard') }}">
-                    <span class="menu-icon">⌂</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
                     <span class="menu-text">Dashboard</span>
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('admin.menu') }}">
-                    <span class="menu-icon">▤</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-list"></i>
+                    </span>
                     <span class="menu-text">Kelola Menu</span>
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('admin.pengguna') }}" class="active">
-                    <span class="menu-icon">♙</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </span>
                     <span class="menu-text">Kelola Data Pengguna</span>
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('admin.meja') }}">
-                    <span class="menu-icon">▦</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-table-cells"></i>
+                    </span>
                     <span class="menu-text">Kelola Meja</span>
                 </a>
             </li>
@@ -57,7 +70,9 @@
         </ul>
 
         <div class="sidebar-bottom">
-            <div class="sidebar-coffee">☕</div>
+            <div class="sidebar-coffee">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
             <div>Admin</div>
             <div>Smart Cafe</div>
             <div class="sidebar-bottom-line"></div>
@@ -70,10 +85,22 @@
 
         <div class="top-bar">
             <div class="staff">
-                <div class="staff-icon">👤</div>
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
                 <span>Admin</span>
 
-                <a href="{{ route('admin.logout') }}" class="admin-top-logout">
+                <a
+                    href="{{ route('admin.logout') }}"
+                    style="
+                        margin-left: 15px;
+                        color: #df4040;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </a>
             </div>
@@ -114,7 +141,9 @@
                 <div class="card-header">
 
                     <div class="card-title-wrapper">
-                        <div class="card-title-icon">♙</div>
+                        <div class="card-title-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
                         <div class="card-title">Daftar Data Pengguna</div>
                     </div>
 

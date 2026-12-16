@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,6 +10,7 @@
     <title>Riwayat Transaksi - Smart Cafe</title>
 
     <link rel="stylesheet" href="{{ asset('css/kasir.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
@@ -22,7 +24,7 @@
         <div class="logo">
 
             <div class="logo-icon">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div class="logo-text">
@@ -45,7 +47,7 @@
                 <a href="/kasir/dashboard">
 
                     <span class="menu-icon">
-                        ⌂
+                        <i class="fa-solid fa-house"></i>
                     </span>
 
                     <span class="menu-text">
@@ -59,7 +61,7 @@
                 <a href="/kasir/pesanan-masuk">
 
                     <span class="menu-icon">
-                        ▤
+                        <i class="fa-solid fa-receipt"></i>
                     </span>
 
                     <span class="menu-text">
@@ -73,7 +75,7 @@
                 <a href="/kasir/proses">
 
                     <span class="menu-icon">
-                        ◷
+                       <i class="fa-solid fa-clock"></i>
                     </span>
 
                     <span class="menu-text">
@@ -87,7 +89,7 @@
                 <a href="/kasir/transaksi">
 
                     <span class="menu-icon">
-                        ▥
+                        <i class="fa-solid fa-chart-column"></i>
                     </span>
 
                     <span class="menu-text">
@@ -101,7 +103,7 @@
                 <a href="/kasir/riwayat" class="active">
 
                     <span class="menu-icon">
-                        ◷
+                        <i class="fa-solid fa-clock-rotate-left"></i>
                     </span>
 
                     <span class="menu-text">
@@ -117,7 +119,7 @@
         <div class="sidebar-bottom">
 
             <div class="sidebar-coffee">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div>
@@ -139,32 +141,34 @@
     <main class="main">
 
         <!-- TOP BAR -->
-         <div class="top-bar">
+        <div class="top-bar">
             <div class="staff">
 
-        <div class="staff-icon">
-            👤
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>
+                    Kasir
+                </span>
+
+                <a
+                    href="/kasir/logout"
+                    style="
+                        margin-left: 15px;
+                        color: #df4040;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
         </div>
 
-        <span>
-            Kasir
-        </span>
-
-        <a
-            href="/kasir/logout"
-            style="
-                margin-left: 15px;
-                color: #df4040;
-                text-decoration: none;
-                font-weight: 600;
-            "
-        >
-            Logout
-        </a>
-
-    </div>
-
-</div>
         <!-- CONTENT -->
         <div class="content">
 
@@ -193,7 +197,7 @@
                     <div class="card-title-wrapper">
 
                         <div class="card-title-icon">
-                            ▥
+                            <i class="fa-solid fa-clipboard-check"></i>
                         </div>
 
                         <div class="card-title">
@@ -365,7 +369,7 @@
             <div class="bottom-quote">
 
                 <div class="bottom-quote-icon">
-                    ☕
+                    <i class="fa-solid fa-mug-hot"></i>
                 </div>
 
                 <div class="bottom-quote-text">
@@ -375,7 +379,8 @@
                     </span>
 
                     <span>
-                        cerita yang berarti 💙
+                        cerita yang berarti
+                        <i class="fa-solid fa-heart"></i>
                     </span>
 
                 </div>

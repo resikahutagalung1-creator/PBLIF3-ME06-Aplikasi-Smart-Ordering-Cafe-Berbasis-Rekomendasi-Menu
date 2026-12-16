@@ -9,6 +9,7 @@
     <title>Proses Pesanan - Smart Cafe</title>
 
     <link rel="stylesheet" href="{{ asset('css/kasir.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -20,7 +21,9 @@
 
         <!-- LOGO -->
         <div class="logo">
-            <div class="logo-icon">☕</div>
+            <div class="logo-icon">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
 
             <div class="logo-text">
                 <div class="logo-title">SMART CAFE</div>
@@ -33,35 +36,45 @@
 
             <li>
                 <a href="/kasir/dashboard">
-                    <span class="menu-icon">⌂</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
                     <span class="menu-text">Dashboard</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/pesanan-masuk">
-                    <span class="menu-icon">▤</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </span>
                     <span class="menu-text">Pesanan Masuk</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/proses" class="active">
-                    <span class="menu-icon">◷</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </span>
                     <span class="menu-text">Proses</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/transaksi">
-                    <span class="menu-icon">▥</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </span>
                     <span class="menu-text">Transaksi</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/riwayat">
-                    <span class="menu-icon">◷</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </span>
                     <span class="menu-text">Riwayat</span>
                 </a>
             </li>
@@ -71,7 +84,10 @@
         <!-- BAGIAN BAWAH SIDEBAR -->
         <div class="sidebar-bottom">
 
-            <div class="sidebar-coffee">☕</div>
+            <div class="sidebar-coffee">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
+
             <div>Good Food</div>
             <div>Better Mood</div>
             <div class="sidebar-bottom-line"></div>
@@ -90,7 +106,7 @@
             <div class="staff">
 
                 <div class="staff-icon">
-                    👤
+                    <i class="fa-solid fa-user"></i>
                 </div>
 
                 <span>
@@ -106,6 +122,7 @@
                         font-weight: 600;
                     "
                 >
+                    <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </a>
 
@@ -185,7 +202,11 @@
                             <div class="timeline-step">
 
                                 <div class="timeline-circle {{ $posisi !== false && $index <= $posisi ? '' : 'inactive' }}">
-                                    {{ $posisi !== false && $index <= $posisi ? '✓' : '●' }}
+                                    @if ($posisi !== false && $index <= $posisi)
+                                        <i class="fa-solid fa-check"></i>
+                                    @else
+                                        <i class="fa-solid fa-circle"></i>
+                                    @endif
                                 </div>
 
                                 <div class="timeline-label {{ $posisi !== false && $index <= $posisi ? 'active' : '' }}">
@@ -207,7 +228,7 @@
                     <div class="process-illustration">
 
                         <div class="chef-emoji">
-                            👨‍🍳
+                            <i class="fa-solid fa-bell-concierge"></i>
                         </div>
 
                     </div>
@@ -276,7 +297,6 @@
                             >
 
                                 @csrf
-                                @method('PUT')
 
                                 <label for="status-{{ $item->pesanan_id }}">
                                     Perbarui Tahapan Pesanan
@@ -303,6 +323,7 @@
                                 </select>
 
                                 <button type="submit" class="btn-terima">
+                                    <i class="fa-solid fa-rotate"></i>
                                     Perbarui Status
                                 </button>
 
@@ -322,7 +343,7 @@
                     <div class="process-empty">
 
                         <div class="process-empty-icon">
-                            ☕
+                            <i class="fa-solid fa-mug-hot"></i>
                         </div>
 
                         <h3>

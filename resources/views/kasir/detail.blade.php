@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Pesanan - Smart Cafe</title>
     <link rel="stylesheet" href="{{ asset('css/kasir.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
         .detail-card {
@@ -189,7 +191,9 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">☕</div>
+            <div class="logo-icon">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
 
             <div class="logo-text">
                 <div class="logo-title">SMART CAFE</div>
@@ -201,28 +205,36 @@
 
             <li>
                 <a href="/kasir/dashboard">
-                    <span class="menu-icon">⌂</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
                     <span class="menu-text">Dashboard</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/pesanan-masuk">
-                    <span class="menu-icon">▤</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </span>
                     <span class="menu-text">Pesanan Masuk</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/riwayat">
-                    <span class="menu-icon">▥</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </span>
                     <span class="menu-text">Transaksi</span>
                 </a>
             </li>
 
             <li>
                 <a href="/kasir/riwayat">
-                    <span class="menu-icon">◷</span>
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </span>
                     <span class="menu-text">Riwayat</span>
                 </a>
             </li>
@@ -230,7 +242,9 @@
         </ul>
 
         <div class="sidebar-bottom">
-            <div class="sidebar-coffee">☕</div>
+            <div class="sidebar-coffee">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
             <div>Good Food</div>
             <div>Better Mood</div>
             <div class="sidebar-bottom-line"></div>
@@ -243,9 +257,13 @@
 
         <div class="top-bar">
             <div class="staff">
-                <div class="staff-icon">👤</div>
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
                 <span>Kasir</span>
-                <span class="staff-arrow">⌄</span>
+                <span class="staff-arrow">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </span>
             </div>
         </div>
 
@@ -330,7 +348,7 @@
                                     class="menu-image"
                                     style="display:flex;align-items:center;justify-content:center;font-size:23px;"
                                 >
-                                    ☕
+                                    <i class="fa-solid fa-mug-hot"></i>
                                 </div>
 
                             @endif
@@ -423,7 +441,8 @@
                                 type="submit"
                                 class="btn-terima"
                             >
-                                ✓ Terima Pesanan
+                                <i class="fa-solid fa-check"></i>
+                                Terima Pesanan
                             </button>
 
                         </form>
@@ -441,7 +460,8 @@
                                 class="btn-tolak"
                                 onclick="return confirm('Apakah kamu yakin ingin membatalkan pesanan ini?')"
                             >
-                                ✕ Tolak
+                                <i class="fa-solid fa-xmark"></i>
+                                Tolak
                             </button>
 
                         </form>
@@ -454,7 +474,8 @@
                     href="/kasir/pesanan-masuk"
                     class="btn-kembali"
                 >
-                    ← Kembali ke Pesanan Masuk
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali ke Pesanan Masuk
                 </a>
 
             </div>
@@ -463,14 +484,15 @@
             <div class="bottom-quote">
 
                 <div class="bottom-quote-icon">
-                    ☕
+                    <i class="fa-solid fa-mug-hot"></i>
                 </div>
 
                 <div class="bottom-quote-text">
-
                     <span>Setiap pesanan adalah</span>
-                    <span>cerita yang berarti 💙</span>
-
+                    <span>
+                        cerita yang berarti
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
                 </div>
 
             </div>

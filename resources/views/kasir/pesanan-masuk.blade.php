@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -8,6 +9,7 @@
     <title>Pesanan Masuk - Smart Cafe</title>
 
     <link rel="stylesheet" href="{{ asset('css/kasir.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -20,7 +22,7 @@
         <div class="logo">
 
             <div class="logo-icon">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div class="logo-text">
@@ -43,7 +45,7 @@
                 <a href="/kasir/dashboard">
 
                     <span class="menu-icon">
-                        ⌂
+                        <i class="fa-solid fa-house"></i>
                     </span>
 
                     <span class="menu-text">
@@ -57,7 +59,7 @@
                 <a href="/kasir/pesanan-masuk" class="active">
 
                     <span class="menu-icon">
-                        ▤
+                        <i class="fa-solid fa-receipt"></i>
                     </span>
 
                     <span class="menu-text">
@@ -74,25 +76,30 @@
 
                 </a>
             </li>
+
             <li>
-            <a href="/kasir/proses">
-                <span class="menu-icon">◷</span>
-                <span class="menu-text">Proses</span>
-            </a>
-        </li>
-        
-        <li>
-            <a href="/kasir/transaksi">
-        <span class="menu-icon">▥</span>
-        <span class="menu-text">Transaksi</span>
-        </a>
-        </li>
-            
+                <a href="/kasir/proses">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </span>
+                    <span class="menu-text">Proses</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/kasir/transaksi">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </span>
+                    <span class="menu-text">Transaksi</span>
+                </a>
+            </li>
+
             <li>
                 <a href="/kasir/riwayat">
 
                     <span class="menu-icon">
-                        ◷
+                        <i class="fa-solid fa-clock-rotate-left"></i>
                     </span>
 
                     <span class="menu-text">
@@ -108,7 +115,7 @@
         <div class="sidebar-bottom">
 
             <div class="sidebar-coffee">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div>
@@ -130,33 +137,34 @@
     <main class="main">
 
         <!-- TOP BAR -->
-<div class="top-bar">
+        <div class="top-bar">
 
-    <div class="staff">
+            <div class="staff">
 
-        <div class="staff-icon">
-            👤
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>
+                    Kasir
+                </span>
+
+                <a
+                    href="/kasir/logout"
+                    style="
+                        margin-left: 15px;
+                        color: #df4040;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
         </div>
-
-        <span>
-            Kasir
-        </span>
-
-        <a
-            href="/kasir/logout"
-            style="
-                margin-left: 15px;
-                color: #df4040;
-                text-decoration: none;
-                font-weight: 600;
-            "
-        >
-            Logout
-        </a>
-
-    </div>
-
-</div>
 
         <!-- CONTENT -->
         <div class="content">
@@ -167,17 +175,19 @@
                 <h1>
                     Pesanan Masuk
                 </h1>
-                @if (session('success'))
-    <div class="alert-success">
-        {{ session('success') }}
-    </div>
-@endif
 
-@if (session('error'))
-    <div class="alert-error">
-        {{ session('error') }}
-    </div>
-@endif
+                @if (session('success'))
+                    <div class="alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert-error">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <p>
                     Daftar pesanan baru yang menunggu untuk diproses.
                 </p>
@@ -196,7 +206,7 @@
                     <div class="card-title-wrapper">
 
                         <div class="card-title-icon">
-                            ▤
+                            <i class="fa-solid fa-receipt"></i>
                         </div>
 
                         <div class="card-title">
@@ -205,7 +215,6 @@
 
                     </div>
 
-
                     <!-- JUMLAH PESANAN -->
                     <span class="status status-menunggu">
                         {{ $pesananBaru }} Pesanan
@@ -213,218 +222,196 @@
 
                 </div>
 
-                 </div>
+            </div>
 
-                <!-- PENCARIAN PESANAN -->
-                <div class="search-pesanan">
-    <div class="search-input-wrapper">
-        <i data-lucide="search" class="search-icon"></i>
-        <input
-            type="text"
-            id="searchPesananMasuk"
-            placeholder="Cari pesanan..."
-        >
-    </div>
-</div>
-                       
-
-
-                <!-- TABLE -->
-                <div class="table-wrapper">
-
-                    <table class="table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    No. Pesanan
-                                </th>
-
-                                <th>
-                                    Nama Pelanggan
-                                </th>
-
-                                <th>
-                                    Meja
-                                </th>
-
-                                <th>
-                                    Waktu
-                                </th>
-
-                                <th>
-                                    Total
-                                </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th>
-                                    Aksi
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-                            @forelse ($pesanan as $order)
-
-                                <tr>
-
-                                    <td>
-
-                                        <strong class="order-number">
-                                            #{{ $order->nomor_pesanan }}
-                                        </strong>
-
-                                    </td>
-
-
-                                    <td>
-                                        {{ $order->pelanggan->nama ?? '-' }}
-                                    </td>
-
-
-                                    <td>
-                                        {{ $order->pelanggan->nomor_meja ?? '-' }}
-                                    </td>
-
-
-                                    <td>
-
-                                        {{ \Carbon\Carbon::parse(
-                                            $order->tanggal_pesanan
-                                        )->format('H:i') }}
-
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="order-total">
-
-                                            Rp{{ number_format(
-                                                $order->total,
-                                                0,
-                                                ',',
-                                                '.'
-                                            ) }}
-
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <span class="status status-menunggu">
-                                            Menunggu
-                                        </span>
-
-                                    </td>
-
-                                   <td>
-                                    <div class="aksi-pesanan">
-
-                                <!-- TOMBOL TERIMA -->
-                                <form
-                                    action="/kasir/pesanan/terima/{{ $order->pesanan_id }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Terima pesanan ini?')"
-                                >
-                                    @csrf
-
-                                    <button type="submit" class="btn-terima">
-                                        ✓ Terima
-                                    </button>
-                                </form>
-
-                                <!-- TOMBOL BATALKAN -->
-                                <form
-                                    action="{{ route('kasir.batalkan', $order->pesanan_id) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')"
-                                >
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit" class="btn-batalkan">
-                                        ✕ Batalkan
-                                    </button>
-                                </form>
-
-                                <!-- TOMBOL DETAIL -->
-                                <a
-                                    href="/kasir/detail/{{ $order->pesanan_id }}"
-                                    class="btn-detail"
-                                >
-                                    👁 Detail
-                                </a>
-
-                            </div>
-                        </td>
-
-
-                                </tr>
-
-                            @empty
-
-                                <tr>
-
-                                    <td
-                                        colspan="7"
-                                        class="empty-data"
-                                    >
-                                        Belum ada pesanan yang menunggu.
-                                    </td>
-
-                                </tr>
-
-                            @endforelse
-
-                        </tbody>
-
-                    </table>
-
+            <!-- PENCARIAN PESANAN -->
+            <div class="search-pesanan">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input
+                        type="text"
+                        id="searchPesananMasuk"
+                        placeholder="Cari pesanan..."
+                    >
                 </div>
-
-                <!-- FOOTER -->
-                <div class="card-footer">
-
-                    <div class="showing-text">
-
-                        Menampilkan
-                        {{ $pesanan->count() }}
-                        pesanan menunggu
-
-                    </div>
-
-                </div>
-
             </div>
 
 
-            <!-- QUOTE -->
-            <div class="bottom-quote">
+            <!-- TABLE -->
+            <div class="table-wrapper">
 
-                <div class="bottom-quote-icon">
-                    ☕
-                </div>
+                <table class="table">
 
-                <div class="bottom-quote-text">
+                    <thead>
 
-                    <span>
-                        Setiap pesanan adalah
-                    </span>
+                        <tr>
 
-                    <span>
-                        cerita yang berarti 💙
-                    </span>
+                            <th>
+                                No. Pesanan
+                            </th>
+
+                            <th>
+                                Nama Pelanggan
+                            </th>
+
+                            <th>
+                                Meja
+                            </th>
+
+                            <th>
+                                Waktu
+                            </th>
+
+                            <th>
+                                Total
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Aksi
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @forelse ($pesanan as $order)
+
+                            <tr>
+
+                                <td>
+
+                                    <strong class="order-number">
+                                        #{{ $order->nomor_pesanan }}
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+                                    {{ $order->pelanggan->nama ?? '-' }}
+                                </td>
+
+
+                                <td>
+                                    {{ $order->pelanggan->nomor_meja ?? '-' }}
+                                </td>
+
+
+                                <td>
+
+                                    {{ \Carbon\Carbon::parse(
+                                        $order->tanggal_pesanan
+                                    )->format('H:i') }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="order-total">
+
+                                        Rp{{ number_format(
+                                            $order->total,
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status status-menunggu">
+                                        Menunggu
+                                    </span>
+
+                                </td>
+
+                                <td>
+                                    <div class="aksi-pesanan">
+
+                                        <!-- TOMBOL TERIMA -->
+                                        <form
+                                            action="/kasir/pesanan/terima/{{ $order->pesanan_id }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Terima pesanan ini?')"
+                                        >
+                                            @csrf
+
+                                            <button type="submit" class="btn-terima">
+                                                <i class="fa-solid fa-check"></i>
+                                                Terima
+                                            </button>
+                                        </form>
+
+                                        <!-- TOMBOL BATALKAN -->
+                                        <form
+                                            action="{{ route('kasir.batalkan', $order->pesanan_id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="btn-batalkan">
+                                                <i class="fa-solid fa-xmark"></i>
+                                                Batalkan
+                                            </button>
+                                        </form>
+
+                                        <!-- TOMBOL DETAIL -->
+                                        <a
+                                            href="/kasir/detail/{{ $order->pesanan_id }}"
+                                            class="btn-detail"
+                                        >
+                                            <i class="fa-solid fa-eye"></i>
+                                            Detail
+                                        </a>
+
+                                    </div>
+                                </td>
+
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="empty-data"
+                                >
+                                    Belum ada pesanan yang menunggu.
+                                </td>
+
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="card-footer">
+
+                <div class="showing-text">
+
+                    Menampilkan
+                    {{ $pesanan->count() }}
+                    pesanan menunggu
 
                 </div>
 
@@ -432,9 +419,34 @@
 
         </div>
 
+
+        <!-- QUOTE -->
+        <div class="bottom-quote">
+
+            <div class="bottom-quote-icon">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
+
+            <div class="bottom-quote-text">
+
+                <span>
+                    Setiap pesanan adalah
+                </span>
+
+                <span>
+                    cerita yang berarti <i class="fa-solid fa-heart"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
     </main>
 
 </div>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -477,10 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-    lucide.createIcons();
-</script>
+
 </body>
 
 </html>

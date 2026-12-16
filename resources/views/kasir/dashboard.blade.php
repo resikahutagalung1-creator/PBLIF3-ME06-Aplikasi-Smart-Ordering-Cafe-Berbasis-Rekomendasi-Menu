@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,6 +10,9 @@
     <title>Dashboard Kasir - Smart Cafe</title>
 
     <link rel="stylesheet" href="{{ asset('css/kasir.css') }}">
+
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -21,7 +25,7 @@
         <div class="logo">
 
             <div class="logo-icon">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div class="logo-text">
@@ -42,7 +46,7 @@
                 <a href="/kasir/dashboard" class="active">
 
                     <span class="menu-icon">
-                        ⌂
+                        <i class="fa-solid fa-house"></i>
                     </span>
 
                     <span class="menu-text">
@@ -56,7 +60,7 @@
                 <a href="/kasir/pesanan-masuk">
 
                     <span class="menu-icon">
-                        ▤
+                        <i class="fa-solid fa-receipt"></i>
                     </span>
 
                     <span class="menu-text">
@@ -75,17 +79,24 @@
             </li>
 
             <li>
-            <a href="/kasir/proses">
-                <span class="menu-icon">◷</span>
-                <span class="menu-text">Proses</span>
-            </a>
-        </li>
+                <a href="/kasir/proses">
+
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </span>
+
+                    <span class="menu-text">
+                        Proses
+                    </span>
+
+                </a>
+            </li>
 
             <li>
                 <a href="/kasir/riwayat">
 
                     <span class="menu-icon">
-                        ▥
+                        <i class="fa-solid fa-chart-column"></i>
                     </span>
 
                     <span class="menu-text">
@@ -99,7 +110,7 @@
                 <a href="/kasir/riwayat">
 
                     <span class="menu-icon">
-                        ◷
+                        <i class="fa-solid fa-clock-rotate-left"></i>
                     </span>
 
                     <span class="menu-text">
@@ -115,7 +126,7 @@
         <div class="sidebar-bottom">
 
             <div class="sidebar-coffee">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div>
@@ -138,29 +149,30 @@
         <!-- TOP BAR -->
         <div class="top-bar">
 
-           <div class="staff">
+            <div class="staff">
 
-    <div class="staff-icon">
-        👤
-    </div>
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
 
-    <span>
-        Kasir
-    </span>
+                <span>
+                    Kasir
+                </span>
 
-    <a
-        href="/kasir/logout"
-        style="
-            margin-left: 15px;
-            color: #df4040;
-            text-decoration: none;
-            font-weight: 600;
-        "
-    >
-        Logout
-    </a>
+                <a
+                    href="/kasir/logout"
+                    style="
+                        margin-left: 15px;
+                        color: #df4040;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
 
-</div>
+            </div>
 
         </div>
 
@@ -190,7 +202,7 @@
                 <div class="stat">
 
                     <div class="stat-icon">
-                        🧾
+                        <i class="fa-solid fa-receipt"></i>
                     </div>
 
                     <div class="stat-content">
@@ -206,7 +218,7 @@
                     </div>
 
                     <div class="stat-arrow">
-                        ↗
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
 
                 </div>
@@ -215,7 +227,7 @@
                 <div class="stat">
 
                     <div class="stat-icon">
-                        ☕
+                        <i class="fa-solid fa-mug-hot"></i>
                     </div>
 
                     <div class="stat-content">
@@ -231,7 +243,7 @@
                     </div>
 
                     <div class="stat-arrow">
-                        →
+                        <i class="fa-solid fa-arrow-right"></i>
                     </div>
 
                 </div>
@@ -240,7 +252,7 @@
                 <div class="stat">
 
                     <div class="stat-icon stat-icon-success">
-                        ✓
+                        <i class="fa-solid fa-circle-check"></i>
                     </div>
 
                     <div class="stat-content">
@@ -256,30 +268,45 @@
                     </div>
 
                     <div class="stat-arrow">
-                        ↗
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
 
                 </div>
 
             </div>
+
             <!-- CARD GRAFIK PENJUALAN -->
-             <div class="card">
+            <div class="card">
+
                 <div class="card-header">
-        <div class="card-title-wrapper">
-            <div class="card-title-icon">▥</div>
-            <div class="card-title">Grafik Penjualan Mingguan</div>
-        </div>
-    </div>
-    <div style="padding: 20px; height: 420px; width: 100%; box-sizing: border-box;">
-    <canvas id="grafikPenjualan" style="width: 100%; height: 100%;"></canvas>
-</div>
-</div>
+
+                    <div class="card-title-wrapper">
+
+                        <div class="card-title-icon">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+
+                        <div class="card-title">
+                            Grafik Penjualan Mingguan
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div style="padding: 20px; height: 420px; width: 100%; box-sizing: border-box;">
+
+                    <canvas id="grafikPenjualan" style="width: 100%; height: 100%;"></canvas>
+
+                </div>
+
+            </div>
 
             <!-- QUOTE BAGIAN BAWAH -->
             <div class="bottom-quote">
 
                 <div class="bottom-quote-icon">
-                    ☕
+                    <i class="fa-solid fa-mug-hot"></i>
                 </div>
 
                 <div class="bottom-quote-text">
@@ -289,7 +316,8 @@
                     </span>
 
                     <span>
-                        cerita yang berarti 💙
+                        cerita yang berarti
+                        <i class="fa-solid fa-heart"></i>
                     </span>
 
                 </div>
@@ -357,49 +385,46 @@ document.addEventListener('DOMContentLoaded', function () {
             ctx.lineTo(lebar - kanan, y);
             ctx.stroke();
 
-           
         }
 
         const jarak = areaLebar / labels.length;
         const lebarBatang = Math.min(40, jarak * 0.55);
 
+        values.forEach(function (nilai, i) {
+            const tinggiBatang = (nilai / skalaMaks) * areaTinggi;
+            const x = kiri + jarak * i + (jarak - lebarBatang) / 2;
+            const y = atas + areaTinggi - tinggiBatang;
 
-values.forEach(function (nilai, i) {
-    const tinggiBatang = (nilai / skalaMaks) * areaTinggi;
-    const x = kiri + jarak * i + (jarak - lebarBatang) / 2;
-    const y = atas + areaTinggi - tinggiBatang;
+            // Menggambar batang grafik
+            ctx.fillStyle = '#8B6B4A';
+            ctx.beginPath();
+            ctx.roundRect(x, y, lebarBatang, tinggiBatang, 5);
+            ctx.fill();
 
-    // Menggambar batang grafik
-    ctx.fillStyle = '#8B6B4A';
-    ctx.beginPath();
-    ctx.roundRect(x, y, lebarBatang, tinggiBatang, 5);
-    ctx.fill();
+            // Menampilkan total pendapatan di samping kiri batang
+            if (nilai > 0) {
+                ctx.fillStyle = '#333';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'right';
 
-   // Menampilkan total pendapatan di samping kiri batang
-if (nilai > 0) {
-    ctx.fillStyle = '#333';
-    ctx.font = 'bold 12px Arial';
-    ctx.textAlign = 'right';
+                ctx.fillText(
+                    'Rp' + new Intl.NumberFormat('id-ID').format(nilai),
+                    x - 8,
+                    y + 15
+                );
 
-    ctx.fillText(
-        'Rp' + new Intl.NumberFormat('id-ID').format(nilai),
-        x - 8,
-        y + 15
-    );
+            }
 
-}
-
-    // Menampilkan nama hari
-    ctx.fillStyle = '#555';
-    ctx.font = '12px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-        labels[i],
-        x + lebarBatang / 2,
-        tinggi - 15
-    );
-});
-
+            // Menampilkan nama hari
+            ctx.fillStyle = '#555';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(
+                labels[i],
+                x + lebarBatang / 2,
+                tinggi - 15
+            );
+        });
 
     }
 

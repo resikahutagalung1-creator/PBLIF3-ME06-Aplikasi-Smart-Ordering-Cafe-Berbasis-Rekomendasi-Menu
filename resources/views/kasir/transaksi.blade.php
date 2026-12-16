@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -15,6 +16,11 @@
     <link
         rel="stylesheet"
         href="{{ asset('css/kasir.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     >
 
 </head>
@@ -35,7 +41,7 @@
         <div class="logo">
 
             <div class="logo-icon">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div class="logo-text">
@@ -65,7 +71,7 @@
                 <a href="/kasir/dashboard">
 
                     <span class="menu-icon">
-                        ⌂
+                        <i class="fa-solid fa-house"></i>
                     </span>
 
                     <span class="menu-text">
@@ -84,7 +90,7 @@
                 <a href="/kasir/pesanan-masuk">
 
                     <span class="menu-icon">
-                        ▤
+                        <i class="fa-solid fa-receipt"></i>
                     </span>
 
                     <span class="menu-text">
@@ -103,7 +109,7 @@
                 <a href="/kasir/proses">
 
                     <span class="menu-icon">
-                        ◷
+                        <i class="fa-solid fa-clock"></i>
                     </span>
 
                     <span class="menu-text">
@@ -125,7 +131,7 @@
                 >
 
                     <span class="menu-icon">
-                        ▥
+                        <i class="fa-solid fa-chart-column"></i>
                     </span>
 
                     <span class="menu-text">
@@ -144,7 +150,7 @@
                 <a href="/kasir/riwayat">
 
                     <span class="menu-icon">
-                        ◷
+                        <i class="fa-solid fa-clock-rotate-left"></i>
                     </span>
 
                     <span class="menu-text">
@@ -164,7 +170,7 @@
         <div class="sidebar-bottom">
 
             <div class="sidebar-coffee">
-                ☕
+                <i class="fa-solid fa-mug-hot"></i>
             </div>
 
             <div>
@@ -190,35 +196,41 @@
 
 
         <!-- TOP BAR -->
-         <div class="top-bar">
+
+        <div class="top-bar">
+
             <div class="staff">
 
-        <div class="staff-icon">
-            👤
+                <div class="staff-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>
+                    Kasir
+                </span>
+
+                <a
+                    href="/kasir/logout"
+                    style="
+                        margin-left: 15px;
+                        color: #df4040;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
         </div>
 
-        <span>
-            Kasir
-        </span>
 
-        <a
-            href="/kasir/logout"
-            style="
-                margin-left: 15px;
-                color: #df4040;
-                text-decoration: none;
-                font-weight: 600;
-            "
-        >
-            Logout
-        </a>
-
-    </div>
-
-</div>
         <!-- CONTENT -->
 
         <div class="content">
+
 
             <!-- JUDUL -->
 
@@ -236,7 +248,8 @@
 
             </div>
 
-            <!--  DATA TRANSAKSI -->
+
+            <!-- DATA TRANSAKSI -->
 
             <div class="card">
 
@@ -248,7 +261,7 @@
                     <div class="card-title-wrapper">
 
                         <div class="card-title-icon">
-                            ▥
+                            <i class="fa-solid fa-chart-column"></i>
                         </div>
 
                         <div class="card-title">
@@ -268,9 +281,7 @@
 
 
 
-                <!-- =====================================
-                     TABLE
-                ====================================== -->
+                <!-- TABLE -->
 
                 <div class="table-wrapper">
 
@@ -354,14 +365,18 @@
 
                                     </td>
 
+
                                     <!-- MEJA -->
+
                                     <td>
 
                                         {{ $item->pesanan->pelanggan->nomor_meja ?? '-' }}
 
                                     </td>
 
+
                                     <!-- TOTAL PESANAN -->
+
                                     <td>
 
                                         <span class="order-total">
@@ -377,7 +392,9 @@
 
                                     </td>
 
+
                                     <!-- METODE -->
+
                                     <td>
 
                                         @if ($item->metode === 'QRIS')
@@ -396,7 +413,9 @@
 
                                     </td>
 
+
                                     <!-- JUMLAH BAYAR -->
+
                                     <td>
 
                                         Rp{{ number_format(
@@ -408,7 +427,9 @@
 
                                     </td>
 
+
                                     <!-- KEMBALIAN -->
+
                                     <td>
 
                                         Rp{{ number_format(
@@ -420,7 +441,9 @@
 
                                     </td>
 
+
                                     <!-- STATUS -->
+
                                     <td>
 
                                         @if ($item->status === 'Berhasil')
@@ -445,20 +468,26 @@
 
                                     </td>
 
+
                                     <!-- AKSI -->
+
                                     <td>
+
                                         @if ($item->status === 'Menunggu')
+
                                             <form
                                                 action="/kasir/pembayaran/konfirmasi/{{ $item->pembayaran_id }}"
                                                 method="POST"
                                             >
+
                                                 @csrf
 
                                                 <button
                                                     type="submit"
                                                     class="btn-terima"
                                                 >
-                                                    ✓ Konfirmasi
+                                                    <i class="fa-solid fa-check"></i>
+                                                    Konfirmasi
                                                 </button>
 
                                             </form>
@@ -478,9 +507,12 @@
                                         @endif
 
                                     </td>
+
                                 </tr>
 
+
                             @empty
+
                                 <!-- TIDAK ADA DATA -->
 
                                 <tr>
@@ -494,10 +526,15 @@
                                     </td>
 
                                 </tr>
+
                             @endforelse
+
                         </tbody>
+
                     </table>
+
                 </div>
+
 
                 <!-- FOOTER -->
 
@@ -515,11 +552,13 @@
 
             </div>
 
+
             <!-- KETERANGAN -->
+
             <div class="bottom-quote">
 
                 <div class="bottom-quote-icon">
-                    💳
+                    <i class="fa-solid fa-credit-card"></i>
                 </div>
 
                 <div class="bottom-quote-text">
