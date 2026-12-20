@@ -161,12 +161,11 @@ class KasirController extends Controller
 
     public function proses()
 {
-    $pesanan = Pesanan::with(['pelanggan', 'detailPesanan.menu'])
-        ->whereIn('status', [
-            'Diproses',
-            'Hampir Siap',
-            'Siap Disajikan'
-        ])
+    $pesanan = Pesanan::with([
+        'pelanggan',
+        'detailPesanan.menu'
+    ])
+        ->where('status', 'Diproses')
         ->orderBy('tanggal_pesanan', 'desc')
         ->get();
 
@@ -234,5 +233,61 @@ public function selesaiPesanan($id)
     return redirect('/kasir/proses')
         ->with('success', 'Tahapan pesanan berhasil diperbarui.');
 }
+
+
+public function updateSemua(Request $request)
+{
+    $request->validate([
+        'pesanan_ids' => 'required|array|min:1',
+        'pesanan_ids.*' => 'required|integer|distinct|exists:pesanan,pesanan_id',
+    ]);
+
+    DB::beginTransaction();
+
+    try {
+
+        $pesananDipilih = Pesanan::whereIn(
+            'pesanan_id',
+            $request->pesanan_ids
+        )
+        ->where('status', 'Diproses')
+        ->lockForUpdate()
+        ->get();
+
+        // Pastikan semua pesanan yang dipilih masih berstatus Diproses
+        if ($pesananDipilih->count() !== count($request->pesanan_ids)) {
+            DB::rollBack();
+
+            return back()->with(
+                'error',
+                'Ada pesanan yang sudah berubah status. Silakan periksa kembali.'
+            );
+        }
+
+        foreach ($pesananDipilih as $item) {
+            $item->status = 'Selesai';
+            $item->tanggal_selesai = now();
+            $item->save();
+        }
+
+        DB::commit();
+
+        return redirect('/kasir/transaksi')
+            ->with(
+                'success',
+                count($request->pesanan_ids) . ' pesanan berhasil diselesaikan sekaligus.'
+            );
+
+    } catch (\Throwable $e) {
+
+        DB::rollBack();
+
+        return back()->with(
+            'error',
+            'Pesanan gagal diperbarui. Silakan coba kembali.'
+        );
+    }
+}
+
 }
 
