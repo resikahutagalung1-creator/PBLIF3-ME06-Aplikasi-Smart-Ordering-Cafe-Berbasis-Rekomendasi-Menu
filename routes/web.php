@@ -241,6 +241,10 @@ Route::middleware('kasir')->group(function () {
 
     Route::post('/kasir/pesanan/{id}/tahap', [KasirController::class, 'updateTahapPesanan'])
         ->name('kasir.updateTahap');
+    
+    Route::post('/kasir/pesanan/update-semua', [KasirController::class, 'updateSemua'])
+        ->name('kasir.updateSemua');
+
 
     Route::get('/kasir/transaksi', [KasirController::class, 'transaksi']);
 
