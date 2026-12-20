@@ -29,7 +29,6 @@
                     stroke-width="1.6"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
                 >
                     <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"></path>
                     <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"></path>
@@ -45,11 +44,6 @@
 
         </div>
 
-        <a href="{{ route('pesanan.ringkasan') }}" class="back-button">
-            <span class="back-arrow">←</span>
-            <span>Kembali</span>
-        </a>
-
     </header>
 
 
@@ -58,6 +52,7 @@
 
         <!-- TITLE -->
         <div class="payment-title">
+
             <span>PEMBAYARAN</span>
 
             <h2>Selesaikan Pembayaran</h2>
@@ -65,6 +60,7 @@
             <p>
                 Pilih metode pembayaran yang kamu inginkan.
             </p>
+
         </div>
 
 
@@ -72,18 +68,29 @@
         <div class="customer-info-card">
 
             <div class="customer-info-item">
+
                 <span>Nama Pelanggan</span>
+
                 <strong>{{ $namaPelanggan }}</strong>
+
             </div>
 
             <div class="customer-info-item">
+
                 <span>Nomor Meja</span>
+
                 <strong>Meja {{ $nomorMeja }}</strong>
+
             </div>
 
             <div class="customer-info-item">
+
                 <span>Total Item</span>
-                <strong>{{ collect($keranjang)->sum('jumlah') }} item</strong>
+
+                <strong>
+                    {{ collect($keranjang)->sum('jumlah') }} item
+                </strong>
+
             </div>
 
         </div>
@@ -388,12 +395,14 @@
 
 
                             <strong class="summary-menu-price">
+
                                 Rp{{ number_format(
                                     $item['harga'] * $item['jumlah'],
                                     0,
                                     ',',
                                     '.'
                                 ) }}
+
                             </strong>
 
                         </div>
@@ -460,12 +469,13 @@
 
                 <!-- CATATAN KEAMANAN -->
                 <p class="secure-note">
+    <span>🔒</span>
+    Pembayaran aman dan tercatat di sistem Smart Cafe.
+</p>
 
-                    <span>🔒</span>
-
-                    Pembayaran aman dan tercatat di sistem Smart Cafe.
-
-                </p>
+<a href="{{ route('pesanan.ringkasan') }}" class="payment-back-link">
+    ← Kembali ke Ringkasan Pesanan
+</a>
 
             </section>
 

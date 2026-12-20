@@ -647,3 +647,258 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   PENYESUAIAN DENGAN RINGKASAN PESANAN
+========================================= */
+
+/* HEADER */
+.top-header {
+    height: 72px;
+    padding: 0 65px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8dfd8;
+}
+
+.logo-area {
+    gap: 14px;
+}
+
+.logo-circle {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    background: #93623d;
+}
+
+.logo-text h1 {
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #3b2416;
+}
+
+.logo-text span {
+    font-size: 11px;
+}
+
+/* AREA KONTEN */
+.back-container,
+.detail-container {
+    width: 90%;
+    max-width: 1180px;
+}
+
+.back-container {
+    margin-top: 30px;
+    margin-bottom: 16px;
+}
+
+/* KARTU DETAIL */
+.detail-card {
+    border: 1px solid #eee3db;
+    border-radius: 16px;
+    box-shadow: none;
+    background: #ffffff;
+}
+
+/* FOTO MENU */
+.detail-photo {
+    min-height: 500px;
+    background: #eee5dd;
+}
+
+/* INFORMASI MENU */
+.detail-content {
+    padding: 32px;
+}
+
+.detail-category {
+    background: #f3e8df;
+    color: #8b5e3c;
+}
+
+.detail-content h2 {
+    color: #3b2416;
+}
+
+.detail-price {
+    color: #8b5e3c;
+}
+
+/* PILIHAN VARIASI */
+.taste-option {
+    border-color: #ddd2ca;
+    border-radius: 8px;
+}
+
+.taste-option.active {
+    background: #8b5e3c;
+    border-color: #8b5e3c;
+}
+
+/* JUMLAH */
+.quantity-control {
+    border-color: #ddd2ca;
+}
+
+/* CATATAN */
+#catatan {
+    border-color: #ddd2ca;
+    border-radius: 8px;
+}
+
+/* TOMBOL TAMBAH KERANJANG */
+.detail-order-button {
+    background: #8b5e3c;
+    border-radius: 9px;
+}
+
+.detail-order-button:hover {
+    background: #70472d;
+}
+
+/* REKOMENDASI */
+.recommendation-card {
+    border-color: #eee3db;
+    border-radius: 13px;
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .top-header {
+        padding: 0 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-header {
+        padding: 0 18px;
+    }
+
+    .logo-circle {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .logo-text h1 {
+        font-size: 17px;
+    }
+
+    .detail-container,
+    .back-container {
+        width: 94%;
+    }
+
+    .detail-content {
+        padding: 25px 20px;
+    }
+}
+
+/* =========================================
+   PENYESUAIAN UKURAN CARD DETAIL MENU
+========================================= */
+
+.detail-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+.detail-card {
+    grid-template-columns: 43% 57%;
+    align-items: start;
+    border-radius: 16px;
+}
+
+/* Ukuran foto dibuat lebih proporsional */
+.detail-photo {
+    height: 560px;
+    min-height: 560px;
+}
+
+/* Ruang bagian informasi menu */
+.detail-content {
+    padding: 28px 30px;
+}
+
+.detail-content h2 {
+    font-size: 27px;
+}
+
+.detail-price {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.detail-description {
+    margin-bottom: 18px;
+}
+
+/* Jarak pilihan variasi */
+.option-section {
+    margin-bottom: 15px;
+}
+
+.option-section h4 {
+    margin-bottom: 7px;
+}
+
+/* Tombol variasi sedikit diperkecil */
+.taste-option {
+    padding: 6px 12px;
+    font-size: 10px;
+}
+
+/* Jumlah pesanan */
+.quantity-control {
+    height: 35px;
+}
+
+/* Tombol pesan */
+.detail-order-button {
+    height: 43px;
+}
+
+/* Tampilan tablet */
+@media (max-width: 850px) {
+    .detail-container {
+        max-width: 650px;
+    }
+
+    .detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-photo {
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .detail-content {
+        padding: 25px;
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .detail-container {
+        width: 94%;
+    }
+
+    .detail-photo {
+        height: 280px;
+        min-height: 280px;
+    }
+
+    .detail-content {
+        padding: 22px 18px;
+    }
+}
+/* JARAK ANTARA HEADER DAN CARD DETAIL */
+
+.detail-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 28px auto 40px;
+}

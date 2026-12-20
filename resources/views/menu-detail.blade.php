@@ -10,6 +10,24 @@
     <title>{{ $menu->nama_menu }} - Smart Cafe</title>
 
     <link rel="stylesheet" href="{{ asset('css/menu-detail.css') }}">
+
+    <style>
+        /* TOMBOL KEMBALI KE MENU */
+        .detail-back-link {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: #8b5e3c;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .detail-back-link:hover {
+            text-decoration: underline;
+            color: #70472d;
+        }
+    </style>
 </head>
 
 <body>
@@ -49,7 +67,6 @@
 
             <div class="customer-name">
                 <span>Halo,</span>
-
                 <strong>
                     {{ session('nama_pelanggan', 'Pelanggan') }}
                 </strong>
@@ -94,33 +111,6 @@
         </div>
 
     </header>
-
-
-    {{-- TOMBOL KEMBALI --}}
-    <div class="back-container">
-
-        <a href="{{ route('menu.index') }}" class="back-button">
-
-            <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-
-                <path d="M19 12H5"/>
-                <path d="m12 19-7-7 7-7"/>
-
-            </svg>
-
-            Kembali ke Menu
-
-        </a>
-
-    </div>
 
 
     {{-- DETAIL MENU --}}
@@ -205,14 +195,10 @@
                 <p class="detail-description">
 
                     @if($menu->deskripsi)
-
                         {{ $menu->deskripsi }}
-
                     @else
-
                         Nikmati {{ $menu->nama_menu }}
                         dengan cita rasa khas Smart Cafe.
-
                     @endif
 
                 </p>
@@ -228,24 +214,18 @@
 
                         <div class="taste-options">
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option active"
                                 data-group="rasa"
                                 data-value="Manis">
-
                                 Manis
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="rasa"
                                 data-value="Lembut">
-
                                 Lembut
-
                             </button>
 
                         </div>
@@ -260,24 +240,18 @@
 
                         <div class="taste-options">
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option active"
                                 data-group="ukuran"
                                 data-value="Regular">
-
                                 Regular
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="ukuran"
                                 data-value="Large">
-
                                 Large
-
                             </button>
 
                         </div>
@@ -292,34 +266,25 @@
 
                         <div class="taste-options">
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option active"
                                 data-group="gula"
                                 data-value="Normal">
-
                                 Normal
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="gula"
                                 data-value="Less Sugar">
-
                                 Less Sugar
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="gula"
                                 data-value="No Sugar">
-
                                 No Sugar
-
                             </button>
 
                         </div>
@@ -334,34 +299,25 @@
 
                         <div class="taste-options">
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option active"
                                 data-group="es"
                                 data-value="Normal Ice">
-
                                 Normal Ice
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="es"
                                 data-value="Less Ice">
-
                                 Less Ice
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="es"
                                 data-value="No Ice">
-
                                 No Ice
-
                             </button>
 
                         </div>
@@ -376,34 +332,25 @@
 
                         <div class="taste-options">
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option active"
                                 data-group="susu"
                                 data-value="Susu Default">
-
                                 Susu Default
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="susu"
                                 data-value="Full Cream">
-
                                 Full Cream
-
                             </button>
 
-                            <button
-                                type="button"
+                            <button type="button"
                                 class="taste-option"
                                 data-group="susu"
                                 data-value="Oat Milk">
-
                                 Oat Milk
-
                             </button>
 
                         </div>
@@ -424,9 +371,7 @@
                             type="button"
                             id="minusButton"
                             aria-label="Kurangi jumlah">
-
                             −
-
                         </button>
 
                         <span id="quantity">1</span>
@@ -435,9 +380,7 @@
                             type="button"
                             id="plusButton"
                             aria-label="Tambah jumlah">
-
                             +
-
                         </button>
 
                     </div>
@@ -469,9 +412,7 @@
                     data-menu-id="{{ $menu->menu_id }}"
                     data-menu-name="{{ $menu->nama_menu }}">
 
-                    <span>
-                        Pesan Sekarang
-                    </span>
+                    <span>Pesan Sekarang</span>
 
                     <svg
                         viewBox="0 0 24 24"
@@ -489,6 +430,16 @@
                     </svg>
 
                 </button>
+
+
+                {{-- KEMBALI KE MENU --}}
+                <a
+                    href="{{ route('menu.index') }}"
+                    class="detail-back-link">
+
+                    ← Kembali ke Menu
+
+                </a>
 
             </div>
 
